@@ -12,4 +12,5 @@
 
 ## Flujo de Trabajo
 1. Antes de empezar, leer `PROJECT_STATE.md` y este archivo.
-2. Cada tarea completada se registra en `CHANGELOG.md` y se crea un commit de Git con la versión correspondiente.
+2. **Ejecución autónoma**: Una vez que el usuario acepta una propuesta, ejecutar todo el desarrollo hasta el final sin solicitar aprobaciones intermedias.
+3. Cada tarea completada se registra en `CHANGELOG.md` y se crea un commit de Git con la versión correspondiente.
