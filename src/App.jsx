@@ -190,11 +190,11 @@ const App = () => {
       (err) => {
         let msg = "Error de GPS desconocido";
         if (err.code === 1) msg = "Permiso de ubicación denegado";
-        else if (err.code === 2) msg = "Posición no disponible (comprueba señal)";
-        else if (err.code === 3) msg = "Tiempo de espera agotado";
+        else if (err.code === 2) msg = "Buscando señal GPS...";
+        else if (err.code === 3) msg = "Buscando señal GPS...";
         setGpsError(msg);
       },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      { enableHighAccuracy: true, timeout: 30000, maximumAge: 0 }
     );
   };
 
@@ -216,7 +216,7 @@ const App = () => {
     stopAlarm();
   };
 
-  const triggerAlarm = () => {
+  const triggerAlarm = async () => {
     const stage1Duration = 60 * 1000;
     const target = Date.now() + stage1Duration;
 
@@ -224,8 +224,15 @@ const App = () => {
     setAlarmStage(1);
     setAlarmTargetTime(target);
     setAlarmCountdown(60);
-    requestWakeLock();
+    await requestWakeLock();
     playAlarmSound();
+
+    // Aggressive wake lock re-request every 5 seconds during alarm
+    const wakeLockInterval = setInterval(async () => {
+      if (showAlarm && !wakeLock.current) {
+        await requestWakeLock();
+      }
+    }, 5000);
 
     if (!worker.current) {
       worker.current = createWorker();
@@ -278,7 +285,7 @@ const App = () => {
     }
 
     const handleVisibilityChange = async () => {
-      if (document.visibilityState === 'visible' && isTracking) {
+      if (document.visibilityState === 'visible' && (isTracking || showAlarm)) {
         await requestWakeLock();
       }
     };
@@ -289,11 +296,22 @@ const App = () => {
       }
     };
 
+    // Aggressive wake lock during alarm
+    let alarmWakeLockInterval;
+    if (showAlarm) {
+      alarmWakeLockInterval = setInterval(async () => {
+        if (!wakeLock.current || wakeLock.current.released) {
+          await requestWakeLock();
+        }
+      }, 3000);
+    }
+
     document.addEventListener('visibilitychange', handleVisibilityChange);
     document.addEventListener('touchstart', handleInteraction);
     document.addEventListener('click', handleInteraction);
 
     return () => {
+      if (alarmWakeLockInterval) clearInterval(alarmWakeLockInterval);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       document.removeEventListener('touchstart', handleInteraction);
       document.removeEventListener('click', handleInteraction);
@@ -363,7 +381,7 @@ const App = () => {
   // Emergency Link Hub
   const getSOSLink = (phone) => {
     const mapsLink = `https://www.google.com/maps?q=${position?.lat},${position?.lng}`;
-    const message = `¡AYUDA! He sufrido una caída o estoy inmóvil. Mi posición: ${mapsLink}`;
+    const message = `🚨 ALARMA GUARDIAN GPS: He recibido un mensaje de socorro. La persona puede haber sufrido una caída o estar inmóvil. Ubicación: ${mapsLink}`;
     return `sms:${phone}?body=${encodeURIComponent(message)}`;
   };
 
