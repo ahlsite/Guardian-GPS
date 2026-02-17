@@ -1,16 +1,39 @@
-# React + Vite
+# Guardian GPS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación de seguridad para actividades al aire libre (ciclismo, senderismo, etc.) que utiliza GPS y temporizadores para detectar inactividad y enviar alertas SOS.
 
-Currently, two official plugins are available:
+## 🚀 Características
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Detección de Inactividad**: Alarma automática si no hay movimiento
+- **GPS en Tiempo Real**: Seguimiento de ubicación preciso
+- **Alertas SOS**: Envío automático de ubicación por SMS/WhatsApp
+- **Modo Offline**: Funciona sin conexión después de la primera carga
+- **Portable**: Single-file HTML, completamente autónomo
 
-## React Compiler
+## 🌐 Demo en Vivo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Accede a la aplicación en: **https://ahlsite.github.io/guardian-gps**
 
-## Expanding the ESLint configuration
+## 📱 Uso
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Abre la URL en tu navegador móvil
+2. Acepta los permisos de ubicación
+3. Configura tus contactos de emergencia
+4. ¡Listo para usar!
+
+## 🛠️ Tecnologías
+
+- React 19
+- Vite
+- Framer Motion
+- Geolocation API
+- Web Workers
+
+## 📄 Licencia
+
+Proyecto personal - Uso libre
+
+---
+
+**Versión**: 1.2.0  
+**Última actualización**: 2026-02-17
