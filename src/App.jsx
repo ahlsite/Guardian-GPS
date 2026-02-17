@@ -17,6 +17,29 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+// --- Worker Source ---
+const workerSource = `
+let timer = null;
+self.onmessage = (e) => {
+    if (e.data === 'start') {
+        if (timer) clearInterval(timer);
+        timer = setInterval(() => {
+            self.postMessage('tick');
+        }, 1000);
+    } else if (e.data === 'stop') {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+    }
+};
+`;
+
+const createWorker = () => {
+  const blob = new Blob([workerSource], { type: 'application/javascript' });
+  return new Worker(URL.createObjectURL(blob));
+};
+
 // --- App Component ---
 const App = () => {
   // State
@@ -205,7 +228,7 @@ const App = () => {
     playAlarmSound();
 
     if (!worker.current) {
-      worker.current = new Worker(new URL('./timerWorker.js', import.meta.url));
+      worker.current = createWorker();
     }
     worker.current.postMessage('start');
   };
@@ -282,7 +305,7 @@ const App = () => {
     if (!isTracking) return;
 
     if (!worker.current) {
-      worker.current = new Worker(new URL('./timerWorker.js', import.meta.url));
+      worker.current = createWorker();
       worker.current.onmessage = (e) => {
         if (e.data === 'tick') {
           setTick(t => t + 1);
